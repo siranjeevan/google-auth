@@ -1,8 +1,11 @@
 // src/App.jsx
 import React, { useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "./Firebase";
 import GoogleSignInButton from "./components/GoogleSignInButton";
+import FacebookSignInButton from "./components/FacebookSignInButton";
+import EmailPasswordAuth from "./components/EmailPasswordAuth";
+import EmailLinkAuth from "./components/EmailLinkAuth";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -15,22 +18,22 @@ function App() {
   }, []);
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
-      <h1>Google Auth</h1>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Social + Email Link Auth</h1>
 
       {user ? (
         <div>
-          <p>Welcome, {user.displayName}</p>
-          {/* <img
-            src={user.photoURL}
-            alt="profile"
-            style={{ borderRadius: "50%", marginTop: "10px" }}
-          /> */}
+          <p>✅ Welcome, {user.displayName || user.email}</p>
           <p>Email: {user.email}</p>
-          <GoogleSignInButton />
+          <button onClick={() => signOut(auth)}>Logout</button>
         </div>
       ) : (
-        <GoogleSignInButton />
+        <div>
+          <EmailPasswordAuth />
+          <EmailLinkAuth />
+          <GoogleSignInButton />
+          <FacebookSignInButton />
+        </div>
       )}
     </div>
   );

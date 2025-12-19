@@ -1,8 +1,6 @@
-// src/firebase.js
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, FacebookAuthProvider } from "firebase/auth";
 
-// Replace with your actual Firebase config from Firebase console
 const firebaseConfig = {
   apiKey: "AIzaSyCgmXJdXEI1hbelR0zKDp3n7MCO8UIuvLg",
   authDomain: "reactauth-924ac.firebaseapp.com",
@@ -16,5 +14,7 @@ const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
+const facebookProvider = new FacebookAuthProvider();
+facebookProvider.addScope("public_profile");
 
-export { auth, googleProvider };
+export { auth, googleProvider, facebookProvider };

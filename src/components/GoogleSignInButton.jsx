@@ -1,15 +1,18 @@
 // src/components/GoogleSignInButton.jsx
-import React from "react";
-import { auth, googleProvider } from "../firebase";
+import React, { useState } from "react";
+import { auth, googleProvider } from "../Firebase";
 import { signInWithPopup, signOut } from "firebase/auth";
 
 export default function GoogleSignInButton() {
+
   const handleSignIn = async () => {
+
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      console.log("Signed in:", result.user);
     } catch (err) {
-      console.error("Sign-in error:", err);
+      if (err.code !== 'auth/cancelled-popup-request') {
+        console.error("Sign-in error:", err);
+      }
     }
   };
 
@@ -24,7 +27,9 @@ export default function GoogleSignInButton() {
 
   return (
     <div>
-      <button onClick={handleSignIn}>Sign in with Google</button>
+      <button onClick={handleSignIn}>
+        Signing in...
+      </button>
       <button onClick={handleSignOut}>Sign out</button>
     </div>
   );
